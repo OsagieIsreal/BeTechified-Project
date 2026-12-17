@@ -1,11 +1,11 @@
 /* ---------- General styles ---------- */
 :root {
-  --ink: #242424;
-  --muted: #6b6b6b;
-  --line: #e6e6e6;
+  --ink: #f7f4ed;
+  --muted: #f7f4ed;
+  --line: #f7f4ed;
   --cream: #f7f4ed;
-  --white: #ffffff;
-  --accent: #1a8917;
+  --white: #000000;
+  --accent: #f7f4ed;
   --serif: Georgia, 'Times New Roman', serif;
   --sans: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
@@ -14,13 +14,27 @@
   box-sizing: border-box;
 }
 
+html,
+body {
+  min-height: 100%;
+}
+
 body {
   margin: 0;
   padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   font-family: var(--sans);
   color: var(--ink);
   background-color: var(--white);
   line-height: 1.5;
+}
+
+main {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
 }
 
 a {
@@ -47,8 +61,8 @@ h1, h2, h3 {
 
 .btn {
   display: inline-block;
-  background-color: #000;
-  color: #fff;
+  background-color: var(--cream);
+  color: #000;
   padding: 10px 20px;
   border: none;
   cursor: pointer;
@@ -58,11 +72,15 @@ h1, h2, h3 {
 }
 
 .btn:hover {
-  background-color: #333;
+  background-color: #e8e1d3;
 }
 
 .btn-mobile{
   display: none;
+}
+
+.btn-mobile:hover {
+  background-color: #fff;
 }
 
 .btn-large {
@@ -85,11 +103,12 @@ a:focus-visible {
 
 /* ---------- Header and navbar ---------- */
 .site-header {
-  background-color: var(--cream);
-  border-bottom: 1px solid #000;
+  background-color: #000;
+  border-bottom: 1px solid var(--cream);
+  color: var(--cream);
   position: sticky;
   top: 0;
-   z-index: 1000;
+  z-index: 1000;
 }
 
 .navbar {
@@ -100,6 +119,7 @@ a:focus-visible {
 }
 
 .logo {
+  color: var(--cream);
   font-family: var(--serif);
   font-size: 28px;
   font-weight: bold;
@@ -111,6 +131,7 @@ a:focus-visible {
   align-items: center;
   gap: 24px;
   font-size: 14px;
+  color: var(--cream);
 }
 
 .nav-links a:not(.btn):hover {
@@ -125,9 +146,11 @@ a:focus-visible {
   justify-content: space-between;
   gap: 40px;
   padding: 80px 50px;
-  background-color: var(--cream);
+  background-color: #000;
+  color: var(--cream);
   border-bottom: 1px solid var(--line);
   min-height: 520px;
+  flex: 1;
 }
 
 .hero-text {
@@ -205,10 +228,12 @@ a:focus-visible {
 
 /* ---------- Footer ---------- */
 .site-footer {
-  background-color: #fafafa;
-  border-top: 1px solid var(--line);
+  background-color: #000;
+  border-top: 1px solid var(--cream);
+  color: var(--cream);
   padding: 30px 0;
   font-size: 14px;
+  flex-shrink: 0;
 }
 
 .footer-inner {
@@ -246,6 +271,14 @@ a:focus-visible {
     font-size: 72px;
   }
 
+  .hero-art {
+    right: 30px;
+  }
+
+  .hero-image {
+    width: 340px;
+  }
+
   .trending-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -257,7 +290,7 @@ a:focus-visible {
 }
 
 /* ---------- Mobile ---------- */
-@media (max-width: 768px) {
+@media (max-width: 850px) {
   .navbar {
     flex-direction: row;
     gap: 14px;
@@ -273,8 +306,8 @@ a:focus-visible {
 
   .btn-mobile{
     display: inline-block;
-    background-color: #000;
-    color: #fff;
+    background-color: var(--cream);
+    color: #000;
     padding: 10px 20px;
     border: none;
     cursor: pointer;
@@ -284,7 +317,7 @@ a:focus-visible {
   }
 
   .btn-mobile:hover {
-    background-color: #333;
+    background-color: #fff;
   }
 
   .hero {
